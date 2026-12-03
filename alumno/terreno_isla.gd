@@ -1,13 +1,39 @@
+@tool
 extends MeshInstance3D
 
 const Mallas := preload("res://alumno/mallas.gd")
 
-@export var ancho := 18.0
-@export var largo := 12.0
-@export var columnas := 48
-@export var filas := 32
-@export var altura_maxima := 0.85
+@export var ancho := 18.0:
+	set(valor):
+		ancho = valor
+		_actualizar_isla_editor()
 
+@export var largo := 12.0:
+	set(valor):
+		largo = valor
+		_actualizar_isla_editor()
+
+@export var columnas := 48:
+	set(valor):
+		columnas = max(1, valor)
+		_actualizar_isla_editor()
+
+@export var filas := 32:
+	set(valor):
+		filas = max(1, valor)
+		_actualizar_isla_editor()
+
+@export var altura_maxima := 0.85:
+	set(valor):
+		altura_maxima = valor
+		_actualizar_isla_editor()
+
+func _actualizar_isla_editor() -> void:
+	# Evita ejecutar antes de que el nodo esté listo o mientras se edita la escena
+	if not is_node_ready() and Engine.is_editor_hint():
+		return
+	mesh = Mallas.a_arraymesh(generar_malla_isla())
+	material_override = _crear_material_terreno()
 
 func _ready() -> void:
 	mesh = Mallas.a_arraymesh(generar_malla_isla())
