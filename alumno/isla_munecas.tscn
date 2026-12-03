@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://bnkab8k5abnd1"]
+
+[ext_resource type="Script" uid="uid://c25s3ujk0xyls" path="res://alumno/terreno_isla.gd" id="1_de2l1"]
+[ext_resource type="Shader" uid="uid://muw7v54gq1eg" path="res://alumno/agua_canal.gdshader" id="1_f8cj5"]
+[ext_resource type="Script" uid="uid://cw5v4jsw3scdt" path="res://alumno/camara_seguimiento.gd" id="1_jn8ce"]
+[ext_resource type="Script" uid="uid://lxxnw4fel4vd" path="res://alumno/roca.gd" id="2_vujle"]
+[ext_resource type="Script" uid="uid://brkq3chvddssv" path="res://alumno/arbol_fractal.gd" id="3_8cqdl"]
+[ext_resource type="Script" uid="uid://dgoblvdr034fg" path="res://alumno/muelle.gd" id="5_fb5u4"]
+[ext_resource type="PackedScene" uid="uid://dsoglpvy7ofhi" path="res://alumno/alma_nina.tscn" id="6_ap5x0"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8cqdl"]
+render_priority = 0
+shader = ExtResource("1_f8cj5")
+shader_parameter/color_oscuro = Color(0.05, 0.16, 0.28, 1)
+shader_parameter/color_claro = Color(0.11, 0.36, 0.56, 1)
+shader_parameter/color_banda = Color(0.45, 0.78, 0.95, 1)
+shader_parameter/velocidad_onda = 1.1
+shader_parameter/escala_onda = 1.4
+shader_parameter/bandas = 2
+shader_parameter/brillo_banda = 0.45
+shader_parameter/rugosidad = 0.25
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_okkma"]
+material = SubResource("ShaderMaterial_8cqdl")
+size = Vector2(48, 36)
+subdivide_width = 32
+subdivide_depth = 24
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vujle"]
+albedo_color = Color(0.16078432, 0.23137255, 0.19607843, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fb5u4"]
+albedo_color = Color(0.17254902, 0.16470589, 0.16078432, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8cqdl"]
+albedo_color = Color(0.17254902, 0.16470589, 0.16078432, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mjn68"]
+albedo_color = Color(0.2901961, 0.21568628, 0.15686275, 1)
+
+[node name="IslaMunecas" type="Node3D" unique_id=1163950644]
+
+[node name="LuzPrincipal" type="DirectionalLight3D" parent="." unique_id=1400638705]
+transform = Transform3D(0.81915206, -0.38379756, 0.42625037, 0, 0.7431448, 0.6691306, -0.57357645, -0.5481197, 0.6087486, 0, 10, 0)
+light_color = Color(0.7176471, 0.7882353, 0.8862745, 1)
+light_energy = 1.35
+shadow_enabled = true
+shadow_bias = 0.05
+
+[node name="LuzRelleno" type="SpotLight3D" parent="." unique_id=392380992]
+transform = Transform3D(0.7880108, 0.37903908, -0.4851479, 0, 0.7880108, 0.6156615, 0.6156615, -0.4851479, 0.620961, -5.5, 4.2, 3.2)
+light_color = Color(0.9098039, 0.72156864, 0.47058824, 1)
+light_energy = 2.2
+shadow_enabled = true
+spot_range = 14.0
+spot_angle = 48.0
+
+[node name="Camara_seguimiento" type="Camera3D" parent="." unique_id=972123715]
+transform = Transform3D(1, 0, 0, 0, 0.6819984, 0.7313537, 0, -0.7313537, 0.6819984, 0, 12.5, 11.5)
+current = true
+fov = 55.0
+near = 0.1
+far = 120.0
+script = ExtResource("1_jn8ce")
+
+[node name="AguaCanal" type="MeshInstance3D" parent="." unique_id=2072625659]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0)
+mesh = SubResource("PlaneMesh_okkma")
+
+[node name="TerrenoIsla" type="MeshInstance3D" parent="." unique_id=81244358]
+material_override = SubResource("StandardMaterial3D_vujle")
+script = ExtResource("1_de2l1")
+
+[node name="Entorno" type="Node3D" parent="." unique_id=982642199]
+
+[node name="Rocas" type="Node3D" parent="Entorno" unique_id=1768111989]
+
+[node name="Roca1" type="MeshInstance3D" parent="Entorno/Rocas" unique_id=1512691201]
+transform = Transform3D(1.122166, 0.1031874, 0.43943062, -0.10788442, 0.73987484, -0.14613175, -0.5400042, 0.06661506, 0.94236195, -2.8, 0.22, 1.8)
+material_override = SubResource("StandardMaterial3D_fb5u4")
+script = ExtResource("2_vujle")
+
+[node name="Roca2" type="MeshInstance3D" parent="Entorno/Rocas" unique_id=2119698572]
+transform = Transform3D(-0.49444503, -0.036984846, 1.0747266, 0.21780851, 0.8349361, 0.120207734, -1.2915431, 0.15496437, -0.39116848, 3.6, 0.24, -1.6)
+material_override = SubResource("StandardMaterial3D_8cqdl")
+script = ExtResource("2_vujle")
+
+[node name="ArbolesFractales" type="Node3D" parent="Entorno" unique_id=447151358]
+
+[node name="ArbolSeco1" type="Node3D" parent="Entorno/ArbolesFractales" unique_id=2052134997]
+transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659258, -1.8, 0.25, -1.2)
+script = ExtResource("3_8cqdl")
+
+[node name="ArbolSeco2" type="Node3D" parent="Entorno/ArbolesFractales" unique_id=950379424]
+transform = Transform3D(0.07844022, 0, 0.8965752, 0, 0.9, 0, -0.8965752, 0, 0.07844022, 0.6, 0.28, 1.5)
+script = ExtResource("3_8cqdl")
+
+[node name="ArbolSeco3" type="Node3D" parent="Entorno/ArbolesFractales" unique_id=686188311]
+transform = Transform3D(-0.8660254, 0, 0.50000006, 0, 1, 0, -0.50000006, 0, -0.8660254, 4.2, 0.25, 0.8)
+script = ExtResource("3_8cqdl")
+
+[node name="Muelle" type="MeshInstance3D" parent="Entorno" unique_id=120037978]
+transform = Transform3D(0.9848077, 0, -0.17364818, 0, 1, 0, 0.17364818, 0, 0.9848077, -6, 0.05, -2.2)
+material_override = SubResource("StandardMaterial3D_mjn68")
+script = ExtResource("5_fb5u4")
+
+[node name="AlmaNina" parent="." unique_id=795956637 instance=ExtResource("6_ap5x0")]
+transform = Transform3D(-0.42261833, 0, -0.90630776, 0, 1, 0, 0.90630776, 0, -0.42261833, -6, 0.12, -2.2)

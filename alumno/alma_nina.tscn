@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dsoglpvy7ofhi"]
+
+[ext_resource type="Script" uid="uid://bhsf43qpjdjpd" path="res://alumno/alma_nina.gd" id="1_66jfk"]
+
+[node name="AlmaNina" type="Node3D" unique_id=795956637]
+script = ExtResource("1_66jfk")
+
+[node name="CuerpoPivote" type="Node3D" parent="." unique_id=1041550821]
+
+[node name="Vestido" type="MeshInstance3D" parent="CuerpoPivote" unique_id=516367621]
+
+[node name="CabezaPivote" type="Node3D" parent="CuerpoPivote" unique_id=2131088109]
+
+[node name="Cabeza" type="MeshInstance3D" parent="CuerpoPivote/CabezaPivote" unique_id=1841062430]
+
+[node name="Capucha" type="MeshInstance3D" parent="CuerpoPivote/CabezaPivote" unique_id=2090555764]
+
+[node name="HombroIzq" type="Node3D" parent="CuerpoPivote" unique_id=1786840543]
+
+[node name="MangaIzq" type="MeshInstance3D" parent="CuerpoPivote/HombroIzq" unique_id=95111775]
+
+[node name="ManoIzq" type="MeshInstance3D" parent="CuerpoPivote/HombroIzq" unique_id=1192174610]
+
+[node name="HombroDer" type="Node3D" parent="CuerpoPivote" unique_id=1356366943]
+
+[node name="MangaDer" type="MeshInstance3D" parent="CuerpoPivote/HombroDer" unique_id=1740036059]
+
+[node name="ManoDer" type="MeshInstance3D" parent="CuerpoPivote/HombroDer" unique_id=1474960048]
