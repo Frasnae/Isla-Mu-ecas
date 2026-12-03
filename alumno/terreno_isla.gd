@@ -3,7 +3,7 @@ extends MeshInstance3D
 
 const Mallas := preload("res://alumno/mallas.gd")
 
-@export var ancho := 18.0:
+@export var ancho := 20.0:
 	set(valor):
 		ancho = valor
 		_actualizar_isla_editor()
